@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Number Sign Checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    label, input, button { font-size: 1rem; }
+    #result { margin-top: 1rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+    <h1>Task 1</h1>
+  <h1>Check if a number is positive, negative, or zero</h1>
+
+  <label for="num">Enter a number:</label>
+  <input id="num" type="text" placeholder="e.g., -3, 0, 4.5" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+   // const input = document.getElementById('num');
+  //  const result = document.getElementById('result');
+  //  const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const n = Number(value);
+
+      if (value === '' || Number.isNaN(n)) {
+        result.textContent = 'Please enter a valid number.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      let message = '';
+      if (n > 0) {
+        message = `${n} is positive.`;
+        result.style.color = '#1a7f37';
+      } else if (n < 0) {
+        message = `${n} is negative.`;
+        result.style.color = '#b00020';
+      } else {
+        message = 'The number is zero.';
+        result.style.color = '#0060df';
+      }
+
+      result.textContent = message;
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+
+  <h1>Task 2</h1>
+   <h1>Check if a number is Even or Odd</h1>
+
+  <label for="num">Enter a number:</label>
+  <input id="num" type="text" placeholder="e.g., 7, 12" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+  //  const input = document.getElementById('num');
+ //  const result = document.getElementById('result');
+//    const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const n = Number(value);
+
+      if (value === '' || Number.isNaN(n)) {
+        result.textContent = 'Please enter a valid number.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      if (n % 2 === 0) {
+        result.textContent = `${n} is Even.`;
+        result.style.color = '#0060df';
+      } else {
+        result.textContent = `${n} is Odd.`;
+        result.style.color = '#1a7f37';
+      }
+    });
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 3</h1>
+  <h1>Check Voting Eligibility</h1>
+
+  <label for="age">Enter your age:</label>
+  <input id="age" type="number" placeholder="e.g., 20" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+  //  const input = document.getElementById('age');
+ //   const result = document.getElementById('result');
+  //  const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const age = Number(value);
+
+      if (value === '' || Number.isNaN(age) || age < 0) {
+        result.textContent = 'Please enter a valid age.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      if (age >= 18) {
+        result.textContent = `At age ${age}, you are eligible to vote.`;
+        result.style.color = '#1a7f37';
+      } else {
+        result.textContent = `At age ${age}, you are NOT eligible to vote.`;
+        result.style.color = '#b00020';
+      }
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 4</h1>
+  <h1>Compare Two Numbers</h1>
+
+  <label for="num1">Enter first number:</label>
+  <input id="num1" type="number" placeholder="e.g., 10" />
+
+  <label for="num2">Enter second number:</label>
+  <input id="num2" type="number" placeholder="e.g., 20" />
+
+  <button id="checkBtn">Compare</button>
+
+  <div id="result"></div>
+
+  <script>
+    const num1 = document.getElementById('num1');
+    const num2 = document.getElementById('num2');
+  //  const result = document.getElementById('result');
+  //  const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const val1 = Number(num1.value.trim());
+      const val2 = Number(num2.value.trim());
+
+      if (Number.isNaN(val1) || Number.isNaN(val2)) {
+        result.textContent = 'Please enter valid numbers.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      if (val1 > val2) {
+        result.textContent = `${val1} is greater than ${val2}.`;
+        result.style.color = '#1a7f37';
+      } else if (val2 > val1) {
+        result.textContent = `${val2} is greater than ${val1}.`;
+        result.style.color = '#0060df';
+        } else {
+        result.textContent = `Both numbers are equal (${val1}).`;
+        result.style.color = '#ff8c00';
+      }
+    });
+  </script>
+  <h1>Task 5</h1>
+   <h1>Check if a Year is a Leap Year</h1>
+
+  <label for="year">Enter a year:</label>
+  <input id="year" type="number" placeholder="e.g., 2024" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    const yearInput = document.getElementById('year');
+  //  const result = document.getElementById('result');
+  //  const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const value = yearInput.value.trim();
+      const year = Number(value);
+
+      if (value === '' || Number.isNaN(year) || year <= 0) {
+        result.textContent = 'Please enter a valid year.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      // Leap year logic:
+      // Divisible by 4 AND (not divisible by 100 OR divisible by 400)
+      if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+        result.textContent = `${year} is a Leap Year.`;
+        result.style.color = '#1a7f37';
+      } else {
+        result.textContent = `${year} is NOT a Leap Year.`;
+        result.style.color = '#b00020';
+      }
+    });
+
+    // Optional: allow Enter key to trigger check
+    yearInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+
+  <h1>Task 6</h1>
+  <h1>Validate Username Length</h1>
+
+  <label for="username">Enter a username:</label>
+  <input id="username" type="text" placeholder="e.g., user123" />
+  <button id="checkBtn">Validate</button>
+
+  <div id="result"></div>
+
+  <script>
+ //   const input = document.getElementById('username');
+  //  const result = document.getElementById('result');
+ //   const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const username = input.value.trim();
+
+      if (username.length === 0) {
+        result.textContent = 'Please enter a username.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      if (username.length >= 5) {
+        result.textContent = `Valid username: "${username}" (length ${username.length}).`;
+        result.style.color = '#1a7f37';
+      } else {
+        result.textContent = `Invalid username: must be at least 5 characters (currently ${username.length}).`;
+        result.style.color = '#b00020';
+      }
+    });
+
+    // Optional: allow Enter key to trigger validation
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+
+  <h1>Task 7</h1>
+  <h1>Check if a Character is Vowel or Consonant</h1>
+
+  <label for="char">Enter a single character:</label>
+  <input id="char" type="text" maxlength="1" placeholder="e.g., a, b" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+  //  const input = document.getElementById('char');
+    //const result = document.getElementById('result');
+   // const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const ch = input.value.trim().toLowerCase();
+
+      if (ch.length !== 1 || !/[a-z]/.test(ch)) {
+        result.textContent = 'Please enter a single alphabet character.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      const vowels = ['a', 'e', 'i', 'o', 'u'];
+      if (vowels.includes(ch)) {
+        result.textContent = `"${ch}" is a Vowel.`;
+        result.style.color = '#1a7f37';
+      } else {
+        result.textContent = `"${ch}" is a Consonant.`;
+        result.style.color = '#0060df';
+      }
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 8</h1>
+   <h1>Grade Calculator</h1>
+
+  <label for="marks">Enter your marks (0–100):</label>
+  <input id="marks" type="number" min="0" max="100" placeholder="e.g., 85" />
+  <button id="checkBtn">Get Grade</button>
+
+  <div id="result"></div>
+
+  <script>
+ //  const input = document.getElementById('marks');
+  //  const result = document.getElementById('result');
+ //   const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const marks = Number(value);
+
+      if (value === '' || Number.isNaN(marks) || marks < 0 || marks > 100) {
+        result.textContent = 'Please enter valid marks between 0 and 100.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      let grade = '';
+      if (marks >= 90) {
+        grade = 'A';
+      } else if (marks >= 75) {
+        grade = 'B';
+      } else if (marks >= 60) {
+        grade = 'C';
+      } else if (marks >= 40) {
+        grade = 'D';
+      } else {
+        grade = 'F';
+      }
+        result.textContent = `Marks: ${marks} → Grade: ${grade}`;
+      result.style.color = grade === 'F' ? '#b00020' : '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+    </script>
+    <h1>Task 9</h1>
+     <h1>Check Divisibility by 3 and 5</h1>
+
+  <label for="num">Enter a number:</label>
+  <input id="num" type="number" placeholder="e.g., 15" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+  //  const input = document.getElementById('num');
+    //const result = document.getElementById('result');
+    //const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const n = Number(value);
+
+      if (value === '' || Number.isNaN(n)) {
+        result.textContent = 'Please enter a valid number.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      if (n % 3 === 0 && n % 5 === 0) {
+        result.textContent = `${n} is divisible by both 3 and 5.`;
+        result.style.color = '#1a7f37';
+      } else {
+        result.textContent = `${n} is NOT divisible by both 3 and 5.`;
+        result.style.color = '#b00020';
+      }
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+    </script>
+    <h1>Task 10</h1>
+    <h1>Check AM or PM</h1>
+
+  <label for="hour">Enter hour (0–23):</label>
+  <input id="hour" type="number" min="0" max="23" placeholder="e.g., 14" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+ //   const input = document.getElementById('hour');
+ //   const result = document.getElementById('result');
+  // const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const hour = Number(value);
+
+      if (value === '' || Number.isNaN(hour) || hour < 0 || hour > 23) {
+        result.textContent = 'Please enter a valid hour between 0 and 23.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      if (hour < 12) {
+        result.textContent = `Hour ${hour} → AM`;
+        result.style.color = '#1a7f37';
+      } else {
+        result.textContent = `Hour ${hour} → PM`;
+        result.style.color = '#0060df';
+      }
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 11</h1>
+   <h1>Print Numbers from 1 to 10</h1>
+
+  <button id="printBtn">Print Numbers</button>
+
+  <div id="output"></div>
+
+  <script>
+  //  const btn = document.getElementById('printBtn');
+   // const output = document.getElementById('output');
+
+    btn.addEventListener('click', () => {
+      let result = '';
+      for (let i = 1; i <= 10; i++) {
+        result += i + ' ';
+      }
+      output.textContent = result.trim();
+    });
+  </script>
+  <h1>Task 12</h1>
+   <h1>Print Even Numbers from 1 to 50</h1>
+
+  <button id="printBtn">Show Even Numbers</button>
+
+  <div id="output"></div>
+
+  <script>
+//    const btn = document.getElementById('printBtn');
+ //   const output = document.getElementById('output');
+
+    btn.addEventListener('click', () => {
+      let result = '';
+      for (let i = 2; i <= 50; i += 2) {
+        result += i + ' ';
+      }
+      output.textContent = result.trim();
+    });
+  </script>
+  <h1>Task 13</h1>
+  <h1>Calculate Sum from 1 to n</h1>
+
+  <label for="num">Enter a number (n):</label>
+  <input id="num" type="number" min="1" placeholder="e.g., 10" />
+  <button id="calcBtn">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+ //  const input = document.getElementById('num');
+ //   const result = document.getElementById('result');
+ //   const btn = document.getElementById('calcBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const n = Number(value);
+
+      if (value === '' || Number.isNaN(n) || n < 1) {
+        result.textContent = 'Please enter a valid positive number.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      // Formula for sum of first n natural numbers: n*(n+1)/2
+      const sum = (n * (n + 1)) / 2;
+
+      result.textContent = `The sum of numbers from 1 to ${n} is ${sum}.`;
+      result.style.color = '#1a7f37';
+    });
+     // Optional: allow Enter key to trigger calculation
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 14</h1>
+   <h1>Multiplication Table Generator</h1>
+
+  <label for="num">Enter a number:</label>
+  <input id="num" type="number" placeholder="e.g., 7" />
+  <button id="printBtn">Show Table</button>
+
+  <div id="output"></div>
+
+  <script>
+   // const input = document.getElementById('num');
+  //  const output = document.getElementById('output');
+  // const btn = document.getElementById('printBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const n = Number(value);
+
+      if (value === '' || Number.isNaN(n)) {
+        output.textContent = 'Please enter a valid number.';
+        output.style.color = '#b00020';
+        return;
+      }
+
+      let table = '';
+      for (let i = 1; i <= 10; i++) {
+        table += `${n} × ${i} = ${n * i}\n`;
+      }
+
+      output.textContent = table;
+      output.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger table generation
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+    </script>
+    <h1>Task 15</h1>
+     <h1>Reverse a Number using Loop</h1>
+
+  <label for="num">Enter a number:</label>
+  <input id="num" type="number" placeholder="e.g., 1234" />
+  <button id="reverseBtn">Reverse</button>
+
+  <div id="result"></div>
+
+  <script>
+  //  const input = document.getElementById('num');
+ //   const result = document.getElementById('result');
+ //   const btn = document.getElementById('reverseBtn');
+
+    btn.addEventListener('click', () => {
+      let value = input.value.trim();
+      let n = Number(value);
+
+      if (value === '' || Number.isNaN(n)) {
+        result.textContent = 'Please enter a valid number.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      let reversed = 0;
+      while (n !== 0) {
+        let digit = n % 10;          // get last digit
+        reversed = reversed * 10 + digit; // build reversed number
+        n = Math.floor(n / 10);      // remove last digit
+      }
+
+      result.textContent = `Reversed number: ${reversed}`;
+      result.style.color = '#1a7f37';
+    });
+      // Optional: allow Enter key to trigger reverse
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 16</h1>
+  <h1>Count Digits in a Number</h1>
+
+  <label for="num">Enter a number:</label>
+  <input id="num" type="number" placeholder="e.g., 12345" />
+  <button id="countBtn">Count Digits</button>
+
+  <div id="result"></div>
+
+  <script>
+  //  const input = document.getElementById('num');
+  //  const result = document.getElementById('result');
+ //   const btn = document.getElementById('countBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+
+      if (value === '' || isNaN(Number(value))) {
+        result.textContent = 'Please enter a valid number.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      // Convert to string and count length (ignoring minus sign if present)
+      const digits = value.replace('-', '').length;
+            result.textContent = `The number ${value} has ${digits} digit(s).`;
+      result.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger count
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 17</h1>
+  <h1>Print All Elements of an Array</h1>
+
+  <button id="printBtn">Show Array Elements</button>
+
+  <div id="output"></div>
+
+  <script>
+  //  const output = document.getElementById('output');
+//    const btn = document.getElementById('printBtn');
+
+    // Example array
+ //   const arr = [10, 20, 30, 40, 50];
+
+    btn.addEventListener('click', () => {
+      let result = '';
+      for (let i = 0; i < arr.length; i++) {
+        result += `Element ${i + 1}: ${arr[i]}\n`;
+      }
+      output.textContent = result;
+    });
+  </script>
+  <h1>Task 18</h1>
+  <h1>Find Factorial of a Number</h1>
+
+  <label for="num">Enter a number:</label>
+  <input id="num" type="number" min="0" placeholder="e.g., 5" />
+  <button id="calcBtn">Calculate Factorial</button>
+
+  <div id="result"></div>
+
+  <script>
+ //   const input = document.getElementById('num');
+ //   const result = document.getElementById('result');
+ //   const btn = document.getElementById('calcBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const n = Number(value);
+
+      if (value === '' || Number.isNaN(n) || n < 0) {
+        result.textContent = 'Please enter a valid non-negative number.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      let factorial = 1;
+      for (let i = 1; i <= n; i++) {
+        factorial *= i;
+      }
+
+      result.textContent = `Factorial of ${n} is ${factorial}.`;
+      result.style.color = '#1a7f37';
+    });
+        // Optional: allow Enter key to trigger calculation
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 19</h1>
+   <h1>Fibonacci Series up to n terms</h1>
+
+  <label for="num">Enter number of terms (n):</label>
+  <input id="num" type="number" min="1" placeholder="e.g., 10" />
+  <button id="printBtn">Generate</button>
+
+  <div id="output"></div>
+
+  <script>
+ //   const input = document.getElementById('num');
+ //   const output = document.getElementById('output');
+ //   const btn = document.getElementById('printBtn');
+
+    btn.addEventListener('click', () => {
+      const value = input.value.trim();
+      const n = Number(value);
+
+      if (value === '' || Number.isNaN(n) || n < 1) {
+          output.textContent = 'Please enter a valid positive number.';
+        output.style.color = '#b00020';
+        return;
+      }
+
+      let fibSeries = '';
+      let a = 0, b = 1;
+
+      for (let i = 1; i <= n; i++) {
+        fibSeries += a + ' ';
+        let next = a + b;
+        a = b;
+        b = next;
+      }
+
+      output.textContent = `Fibonacci series (${n} terms):\n` + fibSeries.trim();
+      output.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger generation
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 20</h1>
+ 
+  <h1>Find Largest Number in an Array</h1>
+
+  <button id="findBtn">Find Largest</button>
+
+  <div id="output"></div>
+
+  <script>
+   // const output = document.getElementById('output');
+  //  const btn = document.getElementById('findBtn');
+
+    // Example array
+    const arr = [12, 45, 67, 23, 89, 34, 56];
+
+    btn.addEventListener('click', () => {
+      let largest = arr[0]; // assume first element is largest
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > largest) {
+          largest = arr[i];
+        }
+      }
+      output.textContent = `Array: [${arr.join(', ')}]\nLargest number: ${largest}`;
+      output.style.color = '#1a7f37';
+    });
+  </script>
+  <h1>Task 21</h1>
+   <h1>Find Length of a String</h1>
+
+  <label for="str">Enter a string:</label>
+  <input id="str" type="text" placeholder="e.g., Hello World" />
+  <button id="checkBtn">Find Length</button>
+
+  <div id="result"></div>
+
+  <script>
+ //   const input = document.getElementById('str');
+ //   const result = document.getElementById('result');
+ //   const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const str = input.value;
+
+      if (str === '') {
+        result.textContent = 'Please enter a string.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      const length = str.length;
+      result.textContent = `The length of "${str}" is ${length} characters.`;
+      result.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+         if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 22</h1>
+    <h1>Find Length of a String</h1>
+
+  <label for="str">Enter a string:</label>
+  <input id="str" type="text" placeholder="e.g., Hello World" />
+  <button id="checkBtn">Find Length</button>
+
+  <div id="result"></div>
+
+  <script>
+//    const input = document.getElementById('str');
+ //   const result = document.getElementById('result');
+ //   const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const str = input.value;
+
+      if (str === '') {
+        result.textContent = 'Please enter a string.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      const length = str.length;
+      result.textContent = `The length of "${str}" is ${length} characters.`;
+      result.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 23</h1>
+   <h1>Check if String Contains "JavaScript"</h1>
+
+  <label for="str">Enter a string:</label>
+  <input id="str" type="text" placeholder="e.g., I love JavaScript!" />
+  <button id="checkBtn">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+//    const input = document.getElementById('str');
+ //   const result = document.getElementById('result');
+ //   const btn = document.getElementById('checkBtn');
+
+    btn.addEventListener('click', () => {
+      const str = input.value;
+
+      if (str === '') {
+        result.textContent = 'Please enter a string.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      if (str.includes("JavaScript")) {
+        result.textContent = `Yes! The string contains "JavaScript".`;
+        result.style.color = '#1a7f37';
+      } else {
+        result.textContent = `No, the string does not contain "JavaScript".`;
+        result.style.color = '#b00020';
+      }
+    });
+
+    // Optional: allow Enter key to trigger check
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 24</h1>
+   <h1>Reverse a String</h1>
+
+  <label for="str">Enter a string:</label>
+  <input id="str" type="text" placeholder="e.g., Hello World" />
+  <button id="reverseBtn">Reverse</button>
+
+  <div id="result"></div>
+
+  <script>
+ //  const input = document.getElementById('str');
+ //   const result = document.getElementById('result');
+ //   const btn = document.getElementById('reverseBtn');
+
+    btn.addEventListener('click', () => {
+      const str = input.value;
+
+      if (str === '') {
+        result.textContent = 'Please enter a string.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      // Reverse the string using a loop
+      let reversed = '';
+      for (let i = str.length - 1; i >= 0; i--) {
+        reversed += str[i];
+      }
+
+      result.textContent = `Reversed string: ${reversed}`;
+        result.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger reverse
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 25</h1>
+  <h1>Count Vowels in a String</h1>
+
+  <label for="str">Enter a string:</label>
+  <input id="str" type="text" placeholder="e.g., Hello World" />
+  <button id="countBtn">Count Vowels</button>
+
+  <div id="result"></div>
+
+  <script>
+ //   const input = document.getElementById('str');
+//    const result = document.getElementById('result');
+ //   const btn = document.getElementById('countBtn');
+
+    btn.addEventListener('click', () => {
+      const str = input.value;
+
+      if (str === '') {
+        result.textContent = 'Please enter a string.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      let count = 0;
+      const vowels = "aeiouAEIOU";
+
+      for (let i = 0; i < str.length; i++) {
+        if (vowels.includes(str[i])) {
+          count++;
+        }
+      }
+
+      result.textContent = `The string "${str}" has ${count} vowel(s).`;
+      result.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger count
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+       });
+  </script>
+  <h1>Task 26</h1>
+  <h1>Count Vowels in a String</h1>
+
+  <label for="str">Enter a string:</label>
+  <input id="str" type="text" placeholder="e.g., Hello World" />
+  <button id="countBtn">Count Vowels</button>
+
+  <div id="result"></div>
+
+  <script>
+    const input = document.getElementById('str');
+    const result = document.getElementById('result');
+    const btn = document.getElementById('countBtn');
+
+    btn.addEventListener('click', () => {
+      const str = input.value;
+
+      if (str === '') {
+        result.textContent = 'Please enter a string.';
+        result.style.color = '#b00020';
+        return;
+      }
+
+      let count = 0;
+      const vowels = "aeiouAEIOU";
+
+      for (let i = 0; i < str.length; i++) {
+        if (vowels.includes(str[i])) {
+          count++;
+        }
+      }
+
+       result.textContent = `The string "${str}" has ${count} vowel(s).`;
+      result.style.color = '#1a7f37';
+    });
+
+    // Optional: allow Enter key to trigger count
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btn.click();
+    });
+  </script>
+  <h1>Task 27</h1>
+   <h1>Palindrome Checker</h1>
+
+  <label for="textInput">Enter text:</label>
+  <input id="textInput" type="text" placeholder="Racecar" />
+  <button id="checkBtn">Check</button>
+
+  <p id="result"></p>
+
+  <script>
+    function isPalindrome(str) {
+      // Normalize: lowercase, remove non-alphanumerics
+      const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const reversed = cleaned.split('').reverse().join('');
+      return cleaned.length > 0 && cleaned === reversed;
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const input = document.getElementById('textInput').value;
+      const resultEl = document.getElementById('result');
+
+      if (!input.trim()) {
+        resultEl.textContent = 'Please enter some text.';
+        resultEl.style.color = '#b00020';
+        return;
+      }
+
+      const ok = isPalindrome(input);
+      resultEl.textContent = ok
+        ? '✅ It is a palindrome.'
+        : '❌ Not a palindrome.';
+      resultEl.style.color = ok ? '#006400' : '#b00020';
+    });
+  </script>
+  <h1>Task 28</h1>
+   <h2>Extract First 5 Characters</h2>
+  
+  <label for="inputStr">Enter a string:</label>
+  <input type="text" id="inputStr" placeholder="Type something..." />
+  <button onclick="extractChars()">Extract</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function extractChars() {
+      const str = document.getElementById("inputStr").value;
+      const firstFive = str.substring(0, 5); // or str.slice(0, 5)
+      document.getElementById("result").textContent = 
+        "First 5 characters: " + firstFive;
+    }
+  </script>
+  <h1>Task 29</h1>
+   <h2>Remove Extra Spaces from a String</h2>
+  
+  <label for="inputStr">Enter a string:</label>
+  <input type="text" id="inputStr" placeholder="Type something with   extra   spaces..." />
+  <button onclick="removeSpaces()">Clean</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function removeSpaces() {
+      const str = document.getElementById("inputStr").value;
+      // Replace multiple spaces with a single space and trim leading/trailing spaces
+      const cleaned = str.replace(/\s+/g, ' ').trim();
+      document.getElementById("result").textContent = 
+        "Cleaned string: " + cleaned;
+    }
+  </script>
+  <h1>Task 30</h1>
+   <h2>Find Index of a Character</h2>
+  
+  <label for="inputStr">Enter a string:</label>
+  <input type="text" id="inputStr" placeholder="Type something..." />
+  <br><br>
+  
+  <label for="charInput">Enter a character to find:</label>
+  <input type="text" id="charInput" maxlength="1" placeholder="e.g. a" />
+  <br><br>
+  
+  <button onclick="findIndex()">Find Index</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function findIndex() {
+      const str = document.getElementById("inputStr").value;
+      const char = document.getElementById("charInput").value;
+      const index = str.indexOf(char); // returns -1 if not found
+      
+      const resultEl = document.getElementById("result");
+      if (char === "") {
+        resultEl.textContent = "Please enter a character.";
+      } else if (index === -1) {
+        resultEl.textContent = `Character '${char}' not found in the string.`;
+      } else {
+        resultEl.textContent = `Character '${char}' found at index: ${index}`;
+      }
+    }
+  </script>
+<h1>Task 31 </h1>
+ <h2>Add Element to End of Array</h2>
+  
+  <label for="newElement">Enter a new element:</label>
+  <input type="text" id="newElement" placeholder="Type something..." />
+  <button onclick="addElement()">Add</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+   // let myArray = ["apple", "banana", "cherry"];
+
+    function addElement() {
+      const newItem = document.getElementById("newElement").value;
+      if (newItem.trim() === "") {
+        alert("Please enter a valid element.");
+        return;
+      }
+      
+      // Add new element to the end of the array
+      myArray.push(newItem);
+      
+      // Display updated array
+      document.getElementById("result").textContent = 
+        "Updated Array: " + JSON.stringify(myArray);
+    }
+  </script>
+<h1>Task 32</h1>
+ <h2>Remove First Element from Array</h2>
+  
+  <button onclick="removeFirst()">Remove First</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+ //   let myArray = ["apple", "banana", "cherry", "date"];
+
+    function removeFirst() {
+      // Remove the first element
+      myArray.shift();
+      
+      // Display updated array
+      document.getElementById("result").textContent = 
+        "Updated Array: " + JSON.stringify(myArray);
+    }
+
+    // Show initial array
+    document.getElementById("result").textContent = 
+      "Initial Array: " + JSON.stringify(myArray);
+  </script>
+
+<h1>Task 33</h1>
+ <h2>Find the Length of an Array</h2>
+  
+  <button onclick="showLength()">Show Array Length</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+  //  let myArray = ["apple", "banana", "cherry", "date"];
+
+    function showLength() {
+      const length = myArray.length; // get array length
+      document.getElementById("result").textContent = 
+        "Array Length: " + length;
+    }
+
+    // Show initial array
+    document.getElementById("result").textContent = 
+      "Initial Array: " + JSON.stringify(myArray) + 
+      " (Length: " + myArray.length + ")";
+  </script>
+  <h1>Task 34</h1>
+  <h2>Check if an Element Exists in Array</h2>
+  
+  <label for="elementInput">Enter element to check:</label>
+  <input type="text" id="elementInput" placeholder="Type something..." />
+  <button onclick="checkElement()">Check</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+  //  let myArray = ["apple", "banana", "cherry", "date"];
+
+    function checkElement() {
+      const element = document.getElementById("elementInput").value;
+      const exists = myArray.includes(element); // true if element exists
+      
+      const resultEl = document.getElementById("result");
+      if (element.trim() === "") {
+        resultEl.textContent = "Please enter an element.";
+      } else if (exists) {
+        resultEl.textContent = `✅ Element '${element}' exists in the array.`;
+      } else {
+        resultEl.textContent = `❌ Element '${element}' does not exist in the array.`;
+      }
+    }
+  </script>
+  <h1>Task 35</h1>
+   <h2>Sort an Array of Numbers (Ascending)</h2>
+  
+  <button onclick="sortArray()">Sort Numbers</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+ //   let numbers = [42, 7, 19, 3, 25, 100, 56];
+
+    function sortArray() {
+      // Sort in ascending order
+      numbers.sort((a, b) => a - b);
+      
+      // Display sorted array
+      document.getElementById("result").textContent = 
+        "Sorted Array: " + JSON.stringify(numbers);
+    }
+
+    // Show initial array
+    document.getElementById("result").textContent = 
+      "Initial Array: " + JSON.stringify(numbers);
+  </script>
+  <h1>Task 36</h1>
+  <h2>Reverse an Array</h2>
+  
+  <button onclick="reverseArray()">Reverse</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+    let myArray = ["apple", "banana", "cherry", "date"];
+
+    function reverseArray() {
+      // Reverse the array
+      myArray.reverse();
+      
+      // Display updated array
+      document.getElementById("result").textContent = 
+        "Reversed Array: " + JSON.stringify(myArray);
+    }
+
+    // Show initial array
+    document.getElementById("result").textContent = 
+      "Initial Array: " + JSON.stringify(myArray);
+  </script>
+  <h1>Task 37</h1>
+   <h2>Find the Sum of All Elements in an Array</h2>
+  
+  <button onclick="findSum()">Calculate Sum</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+ //   let numbers = [10, 20, 30, 40, 50];
+
+    function findSum() {
+      // Use reduce to calculate sum
+      const sum = numbers.reduce((acc, curr) => acc + curr, 0);
+      
+      // Display result
+      document.getElementById("result").textContent = 
+        "Array: " + JSON.stringify(numbers) + " → Sum = " + sum;
+    }
+
+    // Show initial array
+    document.getElementById("result").textContent = 
+      "Initial Array: " + JSON.stringify(numbers);
+  </script>
+  <h1>Task 38</h1>
+  <h2>Find the Smallest Number in an Array</h2>
+  
+  <button onclick="findSmallest()">Find Smallest</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array
+ //   let numbers = [42, 7, 19, 3, 25, 100, 56];
+
+    function findSmallest() {
+      // Use Math.min with spread operator
+      const smallest = Math.min(...numbers);
+      
+      // Display result
+      document.getElementById("result").textContent = 
+        "Array: " + JSON.stringify(numbers) + " → Smallest = " + smallest;
+    }
+
+    // Show initial array
+    document.getElementById("result").textContent = 
+      "Initial Array: " + JSON.stringify(numbers);
+  </script>
+  <h1>Task 39</h1>
+   <h2>Merge Two Arrays into One</h2>
+  
+  <button onclick="mergeArrays()">Merge Arrays</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial arrays
+    let array1 = ["apple", "banana", "cherry"];
+    let array2 = ["date", "fig", "grape"];
+
+    function mergeArrays() {
+      // Merge arrays using concat
+      let merged = array1.concat(array2);
+      
+      // Alternatively: let merged = [...array1, ...array2];
+      
+      // Display merged array
+      document.getElementById("result").textContent = 
+        "Merged Array: " + JSON.stringify(merged);
+    }
+
+    // Show initial arrays
+    document.getElementById("result").textContent = 
+      "Array1: " + JSON.stringify(array1) + 
+      " | Array2: " + JSON.stringify(array2);
+  </script>
+  <h1>Task 40</h1>
+  <h2>Remove Duplicate Values from an Array</h2>
+  
+  <button onclick="removeDuplicates()">Remove Duplicates</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Initial array with duplicates
+    let numbers = [10, 20, 30, 20, 40, 10, 50, 30];
+
+    function removeDuplicates() {
+      // Use Set to remove duplicates
+      let uniqueArray = [...new Set(numbers)];
+      
+      // Display result
+      document.getElementById("result").textContent = 
+        "Original Array: " + JSON.stringify(numbers) + 
+        " → Unique Array: " + JSON.stringify(uniqueArray);
+    }
+
+    // Show initial array
+    document.getElementById("result").textContent = 
+      "Initial Array: " + JSON.stringify(numbers);
+  </script>
+  <h1>Task 41</h1>
+  <h2>Store Username in localStorage</h2>
+  
+  <label for="username">Enter Username:</label>
+  <input type="text" id="username" placeholder="Type your username..." />
+  <button onclick="saveUsername()">Save</button>
+  <button onclick="getUsername()">Retrieve</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function saveUsername() {
+      const username = document.getElementById("username").value;
+      if (username.trim() === "") {
+        alert("Please enter a valid username.");
+        return;
+      }
+      // Store in localStorage
+      localStorage.setItem("username", username);
+      document.getElementById("result").textContent = 
+        "✅ Username saved successfully!";
+    }
+
+    function getUsername() {
+      // Retrieve from localStorage
+      const storedUsername = localStorage.getItem("username");
+      if (storedUsername) {
+        document.getElementById("result").textContent = 
+          "Stored Username: " + storedUsername;
+      } else {
+        document.getElementById("result").textContent = 
+          "❌ No username found in localStorage.";
+      }
+    }
+  </script>
+  <h1>Task 42</h1>
+   <h2>Retrieve and Display Data from localStorage</h2>
+  
+  <button onclick="getData()">Retrieve Data</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // For demo: store something first (you can skip this if already stored)
+    localStorage.setItem("username", "GayathriA");
+    localStorage.setItem("theme", "dark");
+
+    function getData() {
+      // Retrieve values
+      const username = localStorage.getItem("username");
+      const theme = localStorage.getItem("theme");
+
+      // Display results
+      document.getElementById("result").textContent =
+        "Username: " + (username ? username : "Not found") +
+        " | Theme: " + (theme ? theme : "Not found");
+    }
+  </script>
+  <h1>Task 43</h1>
+   <h2>Remove a Specific Item from localStorage</h2>
+  
+  <label for="keyInput">Enter Key to Remove:</label>
+  <input type="text" id="keyInput" placeholder="e.g. username" />
+  <button onclick="removeItem()">Remove</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // For demo: store some values first
+    localStorage.setItem("username", "GayathriA");
+    localStorage.setItem("theme", "dark");
+
+    function removeItem() {
+      const key = document.getElementById("keyInput").value;
+      if (key.trim() === "") {
+        alert("Please enter a valid key.");
+        return;
+      }
+      
+      // Remove item from localStorage
+      localStorage.removeItem(key);
+      
+      // Check if removed
+      const check = localStorage.getItem(key);
+      document.getElementById("result").textContent = 
+        check === null 
+          ? `✅ Item '${key}' removed successfully.` 
+          : `❌ Failed to remove '${key}'.`;
+    }
+  </script>
+  <h1>Task 44</h1>
+    <h2>Clear All Data from sessionStorage</h2>
+  
+  <button onclick="clearSession()">Clear sessionStorage</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // For demo: store some values first
+    sessionStorage.setItem("username", "GayathriA");
+    sessionStorage.setItem("theme", "light");
+
+    function clearSession() {
+      // Clear all data from sessionStorage
+      sessionStorage.clear();
+      
+      document.getElementById("result").textContent = 
+        "✅ All data cleared from sessionStorage.";
+    }
+  </script>
+  <h1>Task 45</h1>
+   <h2>Store an Array in localStorage using JSON</h2>
+  
+  <button onclick="saveArray()">Save Array</button>
+  <button onclick="getArray()">Retrieve Array</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Example array
+    let fruits = ["apple", "banana", "cherry", "date"];
+
+    function saveArray() {
+      // Convert array to JSON string before storing
+      localStorage.setItem("fruits", JSON.stringify(fruits));
+      document.getElementById("result").textContent = 
+        "✅ Array saved in localStorage.";
+    }
+
+    function getArray() {
+      // Retrieve JSON string and parse back to array
+      const storedArray = JSON.parse(localStorage.getItem("fruits"));
+      document.getElementById("result").textContent = 
+        "Retrieved Array: " + JSON.stringify(storedArray);
+    }
+  </script>
+  <h1>Task 46</h1>
+   <h2>Convert JavaScript Object into JSON String</h2>
+  
+  <button onclick="convertObject()">Convert</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function convertObject() {
+      // Example object
+      const user = {
+        name: "Gayathri",
+        age: 25,
+        city: "Madurai"
+      };
+
+      // Convert object to JSON string
+      const jsonString = JSON.stringify(user);
+
+      // Display result
+      document.getElementById("result").textContent = 
+        "JSON String: " + jsonString;
+    }
+  </script>
+  <h1>Task 47</h1>
+   <h2>Convert JSON String Back to JavaScript Object</h2>
+  
+  <button onclick="convertJSON()">Convert</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function convertJSON() {
+      // Example JSON string
+      const jsonString = '{"name":"Gayathri","age":25,"city":"Madurai"}';
+
+      // Convert JSON string back to object
+      const obj = JSON.parse(jsonString);
+
+      // Display result
+      document.getElementById("result").textContent = 
+        "Name: " + obj.name + ", Age: " + obj.age + ", City: " + obj.city;
+    }
+  </script>
+  <h1>Task 48</h1>
+   <h2>Access a Specific Value from JSON Object</h2>
+  
+  <button onclick="accessValue()">Access Value</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function accessValue() {
+      // Example JSON string
+      const jsonString = '{"name":"Gayathri","age":25,"city":"Madurai"}';
+
+      // Convert JSON string to JavaScript object
+      const obj = JSON.parse(jsonString);
+
+      // Access specific values
+      const name = obj.name;   // Access "name"
+      const age = obj.age;     // Access "age"
+      const city = obj.city;   // Access "city"
+
+      // Display result
+      document.getElementById("result").textContent = 
+        "Name: " + name + ", Age: " + age + ", City: " + city;
+    }
+  </script>
+  <h1>ask 49</h1>
+   <h2>Handle Division by Zero Error</h2>
+  
+  <button onclick="divideNumbers()">Divide</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    function divideNumbers() {
+      const numerator = 10;
+      const denominator = 0; // division by zero
+      
+      try {
+        if (denominator === 0) {
+          throw new Error("Division by zero is not allowed!");
+        }
+        const result = numerator / denominator;
+        document.getElementById("result").textContent = "Result: " + result;
+      } catch (error) {
+        document.getElementById("result").textContent = "⚠️ Error: " + error.message;
+      }
+    }
+  </script>
+  <h1>Task 50</h1>
+   <h2>Display Custom Error Message When Input is Empty</h2>
+  
+  <label for="username">Enter Username:</label>
+  <input type="text" id="username" placeholder="Type your username..." />
+  <button onclick="validateInput()">Submit</button>
+  
+  <p id="error" style="color:red;"></p>
+  
+  <script>
+    function validateInput() {
+      const input = document.getElementById("username").value;
+      const errorEl = document.getElementById("error");
+
+      try {
+        if (input.trim() === "") {
+          throw new Error("⚠️ Username cannot be empty. Please enter a value.");
+        }
+        errorEl.textContent = "✅ Input accepted: " + input;
+        errorEl.style.color = "green";
+      } catch (err) {
+        errorEl.textContent = err.message;
+        errorEl.style.color = "red";
+      }
+    }
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
